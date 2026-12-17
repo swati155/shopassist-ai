@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopAssist AI — Live Chat</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --bot-bg: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --ok: #16a34a;
+      --warn: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+
+    .chat-app {
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      max-height: 760px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .header-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #f8fafc;
+    }
+
+    .msg {
+      max-width: 85%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.bot { align-self: flex-start; align-items: flex-start; }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.user .bubble {
+      background: var(--accent);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.bot .bubble {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .meta {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+
+    .badge.ok {
+      background: #f0fdf4;
+      color: var(--ok);
+      border-color: #bbf7d0;
+    }
+
+    .badge.warn {
+      background: #fffbeb;
+      color: var(--warn);
+      border-color: #fde68a;
+    }
+
+    .suggestions {
+      padding: 8px 12px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .suggestions::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      background: var(--bot-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .chip:hover {
+      background: var(--accent-soft);
+      border-color: #93c5fd;
+      color: var(--accent);
+    }
+
+    .input-bar {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .input-bar input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input-bar input:focus { border-color: var(--accent); }
+
+    .send-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .send-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .typing {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-style: italic;
+      padding: 4px 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-app">
+    <div class="chat-header">
+      <div class="header-left">
+        <div class="avatar">SA</div>
+        <div>
+          <div class="header-title">ShopAssist AI</div>
+          <div class="header-sub"><span class="dot"></span> Shopify Store Assistant</div>
+        </div>
+      </div>
+      <button class="reset-btn" id="resetBtn" type="button">New Chat</button>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="suggestions" id="suggestions">
+      <button class="chip" type="button">Show me apparel</button>
+      <button class="chip" type="button">Do you have the second one in medium?</button>
+      <button class="chip" type="button">Track order ORD-5001</button>
+      <button class="chip" type="button">Show wellness products under 1500</button>
+      <button class="chip" type="button">How do returns work?</button>
+    </div>
+
+    <form class="input-bar" id="chatForm">
+      <input
+        id="userInput"
+        type="text"
+        placeholder="Type a message (e.g., Show me hoodies)..."
+        autocomplete="off"
+        required
+      />
+      <button class="send-btn" id="sendBtn" type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    // Connects automatically to the same server when hosted on Render
+    const API_BASE = window.location.protocol.startsWith("http") && window.location.hostname.includes("onrender.com")
+      ? ""
+      : "https://shopassist-ai-nz3n.onrender.com";
+
+    let sessionId = "web-" + Math.random().toString(36).slice(2, 9);
+
+    const messagesEl = document.getElementById("messages");
+    const formEl = document.getElementById("chatForm");
+    const inputEl = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function addMessage(role, text, metaInfo = null) {
+      const wrap = document.createElement("div");
+      wrap.className = `msg ${role}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+
+      if (metaInfo) {
+        const meta = document.createElement("div");
+        meta.className = "meta";
+
+        if (metaInfo.tool) {
+          const toolBadge = document.createElement("span");
+          toolBadge.className = "badge";
+          toolBadge.textContent = `Tool: ${metaInfo.tool}`;
+          meta.appendChild(toolBadge);
+        }
+
+        if (metaInfo.cached) {
+          const cacheBadge = document.createElement("span");
+          cacheBadge.className = "badge ok";
+          cacheBadge.textContent = "Cached";
+          meta.appendChild(cacheBadge);
+        }
+
+        if (metaInfo.handoff) {
+          const handoffBadge = document.createElement("span");
+          handoffBadge.className = "badge warn";
+          handoffBadge.textContent = "Human handoff";
+          meta.appendChild(handoffBadge);
+        }
+
+        if (typeof metaInfo.steps === "number") {
+          const stepsText = document.createElement("span");
+          stepsText.textContent = `${metaInfo.steps} step${metaInfo.steps === 1 ? "" : "s"}`;
+          meta.appendChild(stepsText);
+        }
+
+        wrap.appendChild(meta);
+      }
+
+      messagesEl.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function showWelcome() {
+      messagesEl.innerHTML = "";
+      addMessage(
+        "bot",
+        "Hi! I am ShopAssist AI. Ask me to search products, check size/stock availability, track an order (like ORD-5001), or explain shipping and return policies."
+      );
+    }
+
+    async function sendMessage(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+
+      addMessage("user", trimmed);
+      inputEl.value = "";
+      sendBtn.disabled = true;
+
+      const typing = document.createElement("div");
+      typing.className = "typing";
+      typing.textContent = "ShopAssist AI is thinking...";
+      messagesEl.appendChild(typing);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+
+      try {
+        const res = await fetch(`${API_BASE}/chat`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: sessionId, message: trimmed }),
+        });
+
+        typing.remove();
+
+        if (!res.ok) {
+          throw new Error(`Server returned ${res.status}`);
+        }
+
+        const data = await res.json();
+        const trace = Array.isArray(data.tool_traces) && data.tool_traces.length > 0
+          ? data.tool_traces[data.tool_traces.length - 1]
+          : null;
+
+        addMessage("bot", data.reply, {
+          tool: trace ? trace.tool_name : null,
+          cached: trace ? trace.cached : false,
+          handoff: Boolean(data.handoff_required),
+          steps: data.steps_used,
+        });
+      } catch (err) {
+        typing.remove();
+        addMessage(
+          "bot",
+          "Could not reach the backend server yet. If it is on Render free tier, it may take ~30 seconds to wake up—or make sure CORS/HTML serving is enabled in app/main.py."
+        );
+      } finally {
+        sendBtn.disabled = false;
+        inputEl.focus();
+      }
+    }
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage(inputEl.value);
+    });
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => sendMessage(btn.textContent));
+    });
+
+    resetBtn.addEventListener("click", async () => {
+      try {
+        await fetch(`${API_BASE}/sessions/${sessionId}`, { method: "DELETE" });
+      } catch (_) {}
+      sessionId = "web-" + Math.random().toString(36).slice(2, 9);
+      showWelcome();
+    });
+
+    showWelcome();
+  </script>
+</body>
+</html>
