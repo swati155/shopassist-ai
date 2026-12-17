@@ -1,6 +1,7 @@
 """FastAPI HTTP service exposing the ShopAssist AI agent."""
 
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 
 from app.agent import ShopAssistAgent
 from app.schemas import ChatRequest, ChatResponse
@@ -12,6 +13,11 @@ app = FastAPI(
 )
 
 agent = ShopAssistAgent()
+
+
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")
