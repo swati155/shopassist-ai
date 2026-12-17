@@ -1,0 +1,206 @@
+{
+  "products": [
+    {
+      "id": "PROD-101",
+      "title": "Organic Cotton Everyday Hoodie",
+      "category": "apparel",
+      "price_inr": 1899,
+      "tags": [
+        "hoodie",
+        "cotton",
+        "winter",
+        "bestseller"
+      ],
+      "description": "Soft breathable organic cotton pullover hoodie.",
+      "inventory": {
+        "S": 4,
+        "M": 7,
+        "L": 2,
+        "XL": 0
+      }
+    },
+    {
+      "id": "PROD-102",
+      "title": "Minimalist Oversized T-Shirt",
+      "category": "apparel",
+      "price_inr": 899,
+      "tags": [
+        "tshirt",
+        "tee",
+        "shirt",
+        "cotton",
+        "casual"
+      ],
+      "description": "Heavyweight 240 GSM oversized cotton tee.",
+      "inventory": {
+        "S": 10,
+        "M": 5,
+        "L": 0,
+        "XL": 3
+      }
+    },
+    {
+      "id": "PROD-103",
+      "title": "Lightweight Windbreaker Jacket",
+      "category": "apparel",
+      "price_inr": 2499,
+      "tags": [
+        "jacket",
+        "windbreaker",
+        "travel",
+        "outerwear"
+      ],
+      "description": "Water-resistant packable jacket for daily commute.",
+      "inventory": {
+        "S": 0,
+        "M": 0,
+        "L": 0,
+        "XL": 0
+      }
+    },
+    {
+      "id": "PROD-201",
+      "title": "CalmGlow Botanical Face Serum",
+      "category": "wellness",
+      "price_inr": 1299,
+      "tags": [
+        "serum",
+        "skincare",
+        "wellness",
+        "botanical"
+      ],
+      "description": "Hydrating niacinamide and plant-extract daily serum.",
+      "inventory": {
+        "STANDARD": 14
+      }
+    },
+    {
+      "id": "PROD-202",
+      "title": "Daily Balance Herbal Tea Blend",
+      "category": "wellness",
+      "price_inr": 599,
+      "tags": [
+        "tea",
+        "herbal",
+        "wellness",
+        "caffeine-free"
+      ],
+      "description": "Chamomile, tulsi, and ginger loose-leaf wellness tea.",
+      "inventory": {
+        "STANDARD": 22
+      }
+    },
+    {
+      "id": "PROD-203",
+      "title": "Non-Slip Cork Yoga Mat",
+      "category": "wellness",
+      "price_inr": 2199,
+      "tags": [
+        "yoga",
+        "mat",
+        "fitness",
+        "wellness"
+      ],
+      "description": "Eco-friendly natural cork mat with carry strap.",
+      "inventory": {
+        "STANDARD": 6
+      }
+    },
+    {
+      "id": "PROD-301",
+      "title": "Custom Engraved Signet Ring",
+      "category": "jewelry",
+      "price_inr": 3499,
+      "tags": [
+        "ring",
+        "jewelry",
+        "custom",
+        "gold-plated"
+      ],
+      "description": "18k gold-plated personalized signet ring.",
+      "inventory": {
+        "S": 3,
+        "M": 6,
+        "L": 4
+      }
+    },
+    {
+      "id": "PROD-302",
+      "title": "Minimal Bar Pendant Necklace",
+      "category": "jewelry",
+      "price_inr": 1799,
+      "tags": [
+        "necklace",
+        "pendant",
+        "jewelry",
+        "gift"
+      ],
+      "description": "Tarnish-resistant stainless steel bar pendant.",
+      "inventory": {
+        "STANDARD": 9
+      }
+    },
+    {
+      "id": "PROD-401",
+      "title": "Insulated Steel Water Bottle 750ml",
+      "category": "accessories",
+      "price_inr": 999,
+      "tags": [
+        "bottle",
+        "steel",
+        "travel",
+        "accessories"
+      ],
+      "description": "Double-walled flask keeps drinks cold for 24 hours.",
+      "inventory": {
+        "STANDARD": 18
+      }
+    },
+    {
+      "id": "PROD-402",
+      "title": "Canvas Everyday Tote Bag",
+      "category": "accessories",
+      "price_inr": 699,
+      "tags": [
+        "bag",
+        "tote",
+        "canvas",
+        "accessories"
+      ],
+      "description": "Sturdy 12oz canvas tote with interior laptop sleeve.",
+      "inventory": {
+        "STANDARD": 11
+      }
+    }
+  ],
+  "orders": {
+    "ORD-5001": {
+      "order_id": "ORD-5001",
+      "email": "ananya@example.com",
+      "item_summary": "Organic Cotton Everyday Hoodie (M)",
+      "status": "In Transit",
+      "eta": "2 business days"
+    },
+    "ORD-5002": {
+      "order_id": "ORD-5002",
+      "email": "rohan@example.com",
+      "item_summary": "CalmGlow Botanical Face Serum",
+      "status": "Delivered",
+      "eta": "Delivered on Dec 14, 2026"
+    },
+    "ORD-5003": {
+      "order_id": "ORD-5003",
+      "email": "meera@example.com",
+      "item_summary": "Custom Engraved Signet Ring (M)",
+      "status": "Processing",
+      "eta": "4-5 business days"
+    }
+  },
+  "policies": {
+    "shipping": "Free standard shipping across India on orders above INR 999. Standard delivery takes 3-5 business days.",
+    "returns": "Unused items in original packaging can be returned or exchanged within 14 days of delivery. Refunds process in 5-7 business days.",
+    "warranty": "Jewelry and accessories include a 6-month manufacturing warranty against defects.",
+    "payment": "We accept UPI, credit/debit cards, net banking, and Cash on Delivery (COD) for orders under INR 5,000.",
+    "general": "Support is available Mon-Sat, 10 AM to 7 PM IST at support@example-store.com."
+  }
+}

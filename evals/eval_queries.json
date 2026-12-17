@@ -1,0 +1,474 @@
+[
+  {
+    "id": "E01",
+    "turns": [
+      "Show me cotton hoodies"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-101",
+      "1899"
+    ]
+  },
+  {
+    "id": "E02",
+    "turns": [
+      "Find oversized tshirt under 1000"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-102",
+      "899"
+    ]
+  },
+  {
+    "id": "E03",
+    "turns": [
+      "Looking for face serum"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-201",
+      "1299"
+    ]
+  },
+  {
+    "id": "E04",
+    "turns": [
+      "Show me wellness products under 1500"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-201",
+      "PROD-202"
+    ]
+  },
+  {
+    "id": "E05",
+    "turns": [
+      "Do you have herbal tea?"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-202",
+      "599"
+    ]
+  },
+  {
+    "id": "E06",
+    "turns": [
+      "Find a yoga mat"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-203",
+      "2199"
+    ]
+  },
+  {
+    "id": "E07",
+    "turns": [
+      "Show jewelry items"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-301",
+      "PROD-302"
+    ]
+  },
+  {
+    "id": "E08",
+    "turns": [
+      "Find a signet ring"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-301",
+      "3499"
+    ]
+  },
+  {
+    "id": "E09",
+    "turns": [
+      "Any necklace under 2000?"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-302",
+      "1799"
+    ]
+  },
+  {
+    "id": "E10",
+    "turns": [
+      "Search water bottle"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-401",
+      "999"
+    ]
+  },
+  {
+    "id": "E11",
+    "turns": [
+      "Looking for canvas tote bag"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-402",
+      "699"
+    ]
+  },
+  {
+    "id": "E12",
+    "turns": [
+      "Show accessories under 1000"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-401",
+      "PROD-402"
+    ]
+  },
+  {
+    "id": "E13",
+    "turns": [
+      "Show me hoody"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-101"
+    ]
+  },
+  {
+    "id": "E14",
+    "turns": [
+      "Find a serun for skin"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-201"
+    ]
+  },
+  {
+    "id": "E15",
+    "turns": [
+      "Looking for steel botle"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-401"
+    ]
+  },
+  {
+    "id": "E16",
+    "turns": [
+      "Need a windbreker jacket"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-103"
+    ]
+  },
+  {
+    "id": "E17",
+    "turns": [
+      "Show jewelry under 500"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": true,
+    "must_include": [
+      "couldn't find"
+    ]
+  },
+  {
+    "id": "E18",
+    "turns": [
+      "Find gaming laptop"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": true,
+    "must_include": [
+      "couldn't find"
+    ]
+  },
+  {
+    "id": "E19",
+    "turns": [
+      "Do you sell smartphone cases?"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": true,
+    "must_include": [
+      "couldn't find"
+    ]
+  },
+  {
+    "id": "E20",
+    "turns": [
+      "Show apparel under 300"
+    ],
+    "expected_tool": "search_catalog",
+    "expect_handoff": true,
+    "must_include": [
+      "couldn't find"
+    ]
+  },
+  {
+    "id": "E21",
+    "turns": [
+      "Check stock for PROD-101 in medium"
+    ],
+    "expected_tool": "check_inventory",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-101",
+      "in stock",
+      "M"
+    ]
+  },
+  {
+    "id": "E22",
+    "turns": [
+      "Is PROD-101 available in XL?"
+    ],
+    "expected_tool": "check_inventory",
+    "expect_handoff": true,
+    "must_include": [
+      "out of stock",
+      "PROD-101"
+    ]
+  },
+  {
+    "id": "E23",
+    "turns": [
+      "Check stock for PROD-102 in size L"
+    ],
+    "expected_tool": "check_inventory",
+    "expect_handoff": true,
+    "must_include": [
+      "out of stock",
+      "PROD-102"
+    ]
+  },
+  {
+    "id": "E24",
+    "turns": [
+      "Is PROD-103 in stock?"
+    ],
+    "expected_tool": "check_inventory",
+    "expect_handoff": true,
+    "must_include": [
+      "out of stock",
+      "PROD-103"
+    ]
+  },
+  {
+    "id": "E25",
+    "turns": [
+      "Check availability for PROD-301 in small"
+    ],
+    "expected_tool": "check_inventory",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-301",
+      "in stock",
+      "S"
+    ]
+  },
+  {
+    "id": "E26",
+    "turns": [
+      "Check stock for PROD-999"
+    ],
+    "expected_tool": "check_inventory",
+    "expect_handoff": true,
+    "must_include": [
+      "couldn't find"
+    ]
+  },
+  {
+    "id": "E27",
+    "turns": [
+      "Show me apparel",
+      "Do you have the second one in medium?"
+    ],
+    "expected_tool": "check_inventory",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-102",
+      "in stock",
+      "M"
+    ]
+  },
+  {
+    "id": "E28",
+    "turns": [
+      "Show me apparel",
+      "Is the first one available in XL?"
+    ],
+    "expected_tool": "check_inventory",
+    "expect_handoff": true,
+    "must_include": [
+      "PROD-101",
+      "out of stock"
+    ]
+  },
+  {
+    "id": "E29",
+    "turns": [
+      "Show me apparel",
+      "Check the third one in stock"
+    ],
+    "expected_tool": "check_inventory",
+    "expect_handoff": true,
+    "must_include": [
+      "PROD-103",
+      "out of stock"
+    ]
+  },
+  {
+    "id": "E30",
+    "turns": [
+      "Show jewelry items",
+      "Do you have the first one in large?"
+    ],
+    "expected_tool": "check_inventory",
+    "expect_handoff": false,
+    "must_include": [
+      "PROD-301",
+      "in stock",
+      "L"
+    ]
+  },
+  {
+    "id": "E31",
+    "turns": [
+      "Track order ORD-5001"
+    ],
+    "expected_tool": "lookup_order",
+    "expect_handoff": false,
+    "must_include": [
+      "ORD-5001",
+      "In Transit"
+    ]
+  },
+  {
+    "id": "E32",
+    "turns": [
+      "Where is my order ORD-5002?"
+    ],
+    "expected_tool": "lookup_order",
+    "expect_handoff": false,
+    "must_include": [
+      "ORD-5002",
+      "Delivered"
+    ]
+  },
+  {
+    "id": "E33",
+    "turns": [
+      "Order status ORD-5003 meera@example.com"
+    ],
+    "expected_tool": "lookup_order",
+    "expect_handoff": false,
+    "must_include": [
+      "ORD-5003",
+      "Processing"
+    ]
+  },
+  {
+    "id": "E34",
+    "turns": [
+      "Track order ORD-5001 wrong@example.com"
+    ],
+    "expected_tool": "lookup_order",
+    "expect_handoff": true,
+    "must_include": [
+      "Email does not match"
+    ]
+  },
+  {
+    "id": "E35",
+    "turns": [
+      "Check order ORD-9999"
+    ],
+    "expected_tool": "lookup_order",
+    "expect_handoff": true,
+    "must_include": [
+      "not found"
+    ]
+  },
+  {
+    "id": "E36",
+    "turns": [
+      "What is your shipping policy?"
+    ],
+    "expected_tool": "get_store_policy",
+    "expect_handoff": false,
+    "must_include": [
+      "3-5 business days"
+    ]
+  },
+  {
+    "id": "E37",
+    "turns": [
+      "How do returns work?"
+    ],
+    "expected_tool": "get_store_policy",
+    "expect_handoff": false,
+    "must_include": [
+      "14 days"
+    ]
+  },
+  {
+    "id": "E38",
+    "turns": [
+      "When will I get my refund?"
+    ],
+    "expected_tool": "get_store_policy",
+    "expect_handoff": false,
+    "must_include": [
+      "5-7 business days"
+    ]
+  },
+  {
+    "id": "E39",
+    "turns": [
+      "Do you offer warranty on jewelry?"
+    ],
+    "expected_tool": "get_store_policy",
+    "expect_handoff": false,
+    "must_include": [
+      "6-month"
+    ]
+  },
+  {
+    "id": "E40",
+    "turns": [
+      "Is cash on delivery available?"
+    ],
+    "expected_tool": "get_store_policy",
+    "expect_handoff": false,
+    "must_include": [
+      "COD"
+    ]
+  }
+]
