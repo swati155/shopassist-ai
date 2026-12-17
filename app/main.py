@@ -1,7 +1,9 @@
-"""FastAPI HTTP service exposing the ShopAssist AI agent."""
+"""FastAPI HTTP service exposing the ShopAssist AI agent and chat UI."""
 
+from pathlib import Path
 from fastapi import FastAPI
-from fastapi.responses import RedirectResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse
 
 from app.agent import ShopAssistAgent
 from app.schemas import ChatRequest, ChatResponse
@@ -12,12 +14,21 @@ app = FastAPI(
     version="1.0.0",
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 agent = ShopAssistAgent()
+CHAT_HTML = Path(__file__).resolve().parent / "chat.html"
 
 
-@app.get("/", include_in_schema=False)
-def root() -> RedirectResponse:
-    return RedirectResponse(url="/docs")
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def chat_ui() -> str:
+    return CHAT_HTML.read_text(encoding="utf-8")
 
 
 @app.get("/health")
